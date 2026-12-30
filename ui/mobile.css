@@ -1,0 +1,95 @@
+/* The phone uses a separate reading surface and persistent actions. */
+@media(max-width:760px), (max-height:520px) and (pointer:coarse){
+:root[data-appearance=light]{
+  color-scheme:light;
+  --bg:#f7f8ff;--surface:#fff;--soft:#ebeef9;--read:#f2f4fc;
+  --fg:#1b1b21;--sub:#46474f;--accent:#0b57d0;--active:#dedfff;
+  --ink:#191b43;--button:#e0e0ff;--line:#dcdde5;--hover:#191b4310;
+  --chip:#d3e3fd;--chipText:#113763;--badge:#b3261e;--badgeText:#fff;
+}
+:root[data-appearance=dark]{
+  color-scheme:dark;
+  --bg:#1d1f2b;--surface:#10121b;--soft:#242632;--read:#181a26;
+  --fg:#e4e4f1;--sub:#c4c5d3;--accent:#a9c8fc;--active:#464766;
+  --ink:#eeeefe;--button:#c7c6f2;--line:#414351;--hover:#ffffff12;
+  --chip:#08418b;--chipText:#e0ebff;--badge:#ffb4ac;--badgeText:#690005;
+}
+body,main{background:var(--bg)}
+body{font-family:Roboto,Arial,sans-serif}
+header{padding:8px 16px 0}
+.search{height:56px;border-radius:32px;gap:12px}
+.search input{font-size:16px}
+.row{grid-template-columns:40px minmax(0,1fr) 60px;column-gap:16px}
+.row .avatar{height:40px;width:40px}
+.avatar.c1{background:#fbc02d;color:#261d00}
+.row .middle{line-height:20px}
+#fab{bottom:16px;right:16px;color:#202144}
+:is(#settings,#switch,#menu,#quick){background:var(--soft)}
+.appearance{margin-top:12px;justify-content:space-between;gap:20px;font-size:15px}
+.appearance select{flex:none;width:auto;color:var(--accent);max-width:70%;min-height:44px;padding:8px 4px}
+#quick{max-height:85dvh;overflow:auto;padding:18px;overflow-wrap:anywhere}
+#quickContent button{font-size:26px;width:48px;height:48px}
+.unreadCount{align-items:center;justify-content:center;margin-left:8px;background:var(--badge);color:var(--badgeText);
+  font-weight:500;font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:9px}
+.reader #toolbar{padding:0;flex:none}
+.reader .bar{height:64px;gap:0;padding-left:4px}
+.reader .bar button{width:48px;height:48px;padding:0}
+.reader .bar button:last-child{width:40px}
+/* The reader looks much like Gmail's: say whose it is. */
+.appMark{display:flex;align-items:center;gap:5px;min-width:0;color:var(--sub);font-size:14px;font-weight:500;letter-spacing:-.2px}
+.appMark img{width:20px;height:20px;flex:none}
+.reader .bar button svg,.senderActions svg,.subjectLine .mark svg{width:23px;height:23px;stroke-width:2}
+.reader .unreadDot:after{right:14px;top:13px;width:6px;height:6px;box-shadow:0 0 0 2px var(--bg)}
+article{padding:6px 8px 0}
+.subjectLine{margin:0 -4px 4px 8px;gap:0}
+.subjectLine .mark{width:40px;height:48px;padding:0}
+.subjectLine .mark:not(.on){color:var(--sub)}
+.subjectLine .mark svg{stroke-width:1.6}
+h1{font-size:22px;line-height:30px;letter-spacing:-.25px;min-width:0}
+.labels{display:inline-flex;align-items:center;vertical-align:middle;gap:6px;letter-spacing:0;margin-left:2px;position:relative;top:-1px}
+.importance{display:flex;color:var(--accent)}
+.mailLabel{font-size:12px;line-height:18px;border-radius:4px;padding:0 8px;color:var(--chipText);background:var(--chip)}
+.messageCard{background:var(--surface);padding:20px 16px 24px;border-radius:18px}
+.who{gap:16px;align-items:flex-start}
+.who .avatar{width:48px;height:48px;font-size:24px;font-weight:400}
+.who .dot{display:none}
+.senderLine{display:flex;align-items:baseline;gap:5px;line-height:22px}
+.senderLine b{font-size:16px;font-weight:400}
+.senderLine time{margin:0;font-size:12px}
+.who details{font-size:14px;line-height:20px}
+.who summary{list-style:none}
+.who summary::-webkit-details-marker{display:none}
+.who summary svg{width:16px;height:16px;vertical-align:middle;margin-left:4px}
+.who details[open] svg{transform:rotate(180deg)}
+.addresses{margin:14px -118px 0 -64px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.who .senderActions{display:flex;flex:none;gap:5px;margin:0 -14px 0 -14px;color:var(--sub)}
+.senderActions button{padding:0;width:40px;height:40px}
+.letter{margin:27px 0 0;font-size:15px;line-height:1.35}
+.mailText{color:var(--fg)}
+.mailText a{text-decoration:none}
+.mail-xs{font-size:10.67px;line-height:1.2}
+.mail-sm{font-size:13px;line-height:1.25}
+.mail-lg{font-size:18px;line-height:1.3}
+.files:empty{display:none}
+#readerActions:not([hidden]){display:flex;flex:none;padding:16px;gap:8px}
+#readerActions button{height:48px;flex:1 1 0;font-size:14px;font-weight:500;gap:9px;
+  background:var(--button);color:#25264b;border-radius:28px;padding:0 4px}
+#readerActions [data-act=emojiReply]{flex:0 0 36px;height:36px;min-height:36px;align-self:center;margin-left:2px;position:relative}
+#readerActions [data-act=emojiReply]:after{content:"";position:absolute;inset:-6px}
+#readerActions [data-act=emojiReply] svg{width:20px;height:20px}
+}
+@media(max-width:359px){.appMark span{display:none}}
+@media(max-width:339px){
+.reader .bar button{width:42px}
+.messageCard{padding:16px 12px}
+.who{gap:10px}.who .avatar{width:38px;height:38px;font-size:20px}
+.who .senderActions{gap:0;margin-right:-9px}
+.addresses{margin:12px -110px 0 -48px}
+#readerActions:not([hidden]){padding:12px 8px;gap:6px}
+#readerActions button{gap:4px}
+}
+@media(max-width:760px) and (max-height:520px), (max-height:520px) and (pointer:coarse){
+.reader .bar{height:48px}
+#readerActions:not([hidden]){padding:6px 12px}
+#readerActions button{height:40px}
+}

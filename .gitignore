@@ -1,0 +1,10 @@
+.build/
+.local/
+.DS_Store
+.gradle/
+**/build/
+local.properties
+*.xpi
+*.apk
+android/app/src/main/res/raw/
+android/app/src/main/jniLibs/

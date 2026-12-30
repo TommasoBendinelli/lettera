@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<title>Lettera</title>
+<link rel="stylesheet" href="mail.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header>
+  <div class="brand"><button data-act="drawer" data-icon="menu" aria-label="Main menu"></button><img src="logo.svg" alt="">Lettera</div>
+  <div class="search"><button class="phone" data-act="drawer" data-icon="menu" aria-label="Main menu"></button><button class="desktop" data-act="search" data-icon="search" aria-label="Search"></button>
+  <input id="query" type="search" placeholder="Search in Lettera" aria-label="Search in Lettera" autocomplete="off"><button data-act="clear" id="clear" hidden data-icon="x" aria-label="Clear search"></button>
+  <button class="profile phone" data-act="profile" aria-label="Switch account, All inboxes" data-icon="mails"></button></div>
+  <div class="headRight"><button data-act="syncInfo" id="syncInfo" data-icon="circle-help" aria-label="Mail accounts"></button><button class="profile" data-act="profile" aria-label="Switch account, All inboxes" data-icon="mails"></button></div>
+</header>
+<div id="shade" data-act="dismiss" hidden></div>
+<aside>
+  <div class="brand phone"><img src="logo.svg" alt="">Lettera</div>
+  <button id="compose" data-act="compose" data-icon="pencil">Compose</button>
+  <nav id="nav"></nav>
+  <div class="caption">Accounts</div><nav id="accounts"></nav>
+  <button class="sync" data-act="syncInfo" data-icon="refresh-cw">Mail accounts</button>
+</aside>
+<main>
+  <div id="progress" hidden></div>
+  <div id="toolbar"></div>
+  <div id="notice" hidden></div>
+  <section id="messages" tabindex="-1"></section>
+  <article hidden></article>
+  <div id="readerActions" hidden></div>
+</main>
+<button id="fab" data-act="compose" data-icon="pencil">Compose</button>
+<section id="switch" class="panel" hidden></section>
+<section id="editor" hidden>
+  <div class="editorTitle"><button data-act="closeEditor" data-icon="arrow-left" aria-label="Save locally and close"></button><strong>New message</strong><button data-act="attach" data-icon="paperclip" aria-label="Attach a file"></button><button class="phone" data-act="send" data-icon="send" aria-label="Send"></button><button class="desktop" data-act="closeEditor" data-icon="x" aria-label="Save locally and close"></button></div>
+  <label>From<select id="from"></select></label>
+  <label>To<input id="to" type="email" multiple autocomplete="off"></label>
+  <label>Cc<input id="cc" type="email" multiple autocomplete="off"></label>
+  <label><input id="subject" placeholder="Subject" aria-label="Subject"></label>
+  <textarea id="body" placeholder="Compose email" aria-label="Message"></textarea>
+  <input type="file" id="file" hidden><button id="fileName" data-act="removeFile" hidden></button>
+  <div class="editorBottom"><button class="primary desktop" data-act="send">Send</button><button data-act="draft" data-icon="file-text">Save draft</button><button data-act="discard" data-icon="trash-2" aria-label="Discard local draft"></button></div>
+</section>
+<dialog id="picture" aria-label="Image viewer">
+  <button data-act="closePicture" data-icon="x" aria-label="Close image"></button>
+  <div><img data-act="zoom" alt=""></div>
+</dialog>
+<dialog id="settings">
+  <div class="settingHead"><h2>Mail accounts</h2><button data-act="closeSettings" data-icon="x" aria-label="Close"></button></div>
+  <label class="phone appearance">Theme<select id="appearance" aria-label="Theme">
+    <option value="system">System default</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select></label>
+  <section id="sources"></section><section id="signin"></section>
+  <div id="signStatus" role="status"></div>
+</dialog>
+<dialog id="quick" aria-labelledby="quickTitle">
+  <div class="settingHead"><h2 id="quickTitle">Reply with an emoji</h2><button data-act="closeQuick" data-icon="x" aria-label="Close"></button></div>
+  <div id="quickContent"></div>
+</dialog>
+<dialog id="alert"><h2></h2><div id="explain"></div><div class="choices"><button id="cancel">Cancel</button><button id="accept" class="primary">OK</button></div></dialog>
+<div id="menu" role="menu" hidden></div>
+<div id="workUndo" role="status" hidden>Archiving in 5 seconds<button>Undo</button></div>
+<div id="toast" role="status" hidden></div>
+<script src="icons.js"></script><script src="rich-mail.js"></script><script src="mail.js"></script>
+</body></html>

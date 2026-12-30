@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Lettera</string>
+<key>CFBundleDisplayName</key><string>Lettera</string>
+<key>CFBundleExecutable</key><string>TideMail</string>
+<key>CFBundleIdentifier</key><string>org.tbend.TideMail</string>
+<key>CFBundleVersion</key><string>10</string>
+<key>CFBundleShortVersionString</key><string>1.9</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>org.tbend.TideMail.message</string><key>CFBundleURLSchemes</key><array><string>lettera</string></array></dict></array>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+<key>NSDownloadsFolderUsageDescription</key><string>Save email attachments you choose to download.</string>
+</dict></plist>
